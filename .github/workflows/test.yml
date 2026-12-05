@@ -99,8 +99,8 @@ jobs:
         with:
           push: true
           tags: |
-            anutale/fa26-is601851_assignment13_JWT_login:latest
-            anutale/fa26-is601851_assignment13_JWT_login:${{ github.sha }}
+            anutale/fa26-is601851_assignment13_jwt_login:latest
+            anutale/fa26-is601851_assignment13_jwt_login:${{ github.sha }}
           platforms: linux/amd64,linux/arm64
-          cache-from: type=registry,ref=anutale/fa26-is601851_assignment13_JWT_login:cache
+          cache-from: type=registry,ref=anutale/fa26-is601851_assignment13_jwt_login:cache
           cache-to: type=inline,mode=max
