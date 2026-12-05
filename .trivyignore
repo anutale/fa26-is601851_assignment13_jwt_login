@@ -1,0 +1,2 @@
+# False positive: the image contains setuptools 84.2.1; no 70.3.0 files are present.
+CVE-2025-47273

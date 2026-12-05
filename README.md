@@ -70,12 +70,29 @@ Stop the services with:
 docker compose down
 ```
 
-## Run Tests
+## Run the Front End
 
-Use Python 3.10, matching the Docker image and CI configuration. Start PostgreSQL first (for example, with `docker compose up -d db`), then create a virtual environment and install dependencies:
+The front end is served by FastAPI and Jinja2; it does not need a separate build step. Start the application and database:
 
 ```bash
-python3.10 -m venv .venv
+docker compose up --build web db
+```
+
+Open the following pages in your browser:
+
+- Home page: [http://localhost:8000/](http://localhost:8000/)
+- Registration: [http://localhost:8000/register](http://localhost:8000/register)
+- Login: [http://localhost:8000/login](http://localhost:8000/login)
+- Dashboard: [http://localhost:8000/dashboard](http://localhost:8000/dashboard)
+
+Stop the services with `docker compose down`.
+
+## Run Tests
+
+Use Python 3.11, matching the Docker image and CI configuration. Start PostgreSQL first (for example, with `docker compose up -d db`), then create a virtual environment and install dependencies:
+
+```bash
+python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -87,7 +104,14 @@ DATABASE_URL=postgresql://postgres:postgres@localhost:5433/fastapi_test_db \
 python -m pytest
 ```
 
-Playwright browser tests require the Chromium browser to be installed:
+To run only the end-to-end tests:
+
+```bash
+DATABASE_URL=postgresql://postgres:postgres@localhost:5433/fastapi_test_db \
+python -m pytest tests/e2e/ -v
+```
+
+Tests that use the Playwright browser fixture require Chromium:
 
 ```bash
 playwright install chromium
@@ -105,3 +129,5 @@ Interactive API documentation is available at [http://localhost:8000/docs](http:
 ## CI/CD
 
 The GitHub Actions workflow in `.github/workflows/test.yml` provisions PostgreSQL, installs the Python and Playwright dependencies, runs the test suites, builds and scans the Docker image, and pushes the image to Docker Hub on eligible pushes to `main`. Docker Hub credentials must be configured as repository secrets.
+
+The published container image is available from the [Docker Hub repository](https://hub.docker.com/r/anutale/fa26-is601851_assignment13_jwt_login).
